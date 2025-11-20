@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>أضف إعلان — سوق الخردة</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="logo">
+        <img src="https://via.placeholder.com/48x48?text=خ" alt="لوغو" />
+        <h1>سوق الخردة</h1>
+      </div>
+
+      <nav class="nav">
+        <a href="index.html" class="nav-link">الرئيسية</a>
+        <a href="add.html" class="nav-link">أضف إعلان</a>
+        <a href="#" class="nav-link">حسابي</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main">
+    <section class="form-card">
+      <h2>نشر إعلان جديد</h2>
+
+      <form id="addForm" enctype="multipart/form-data" novalidate>
+        <label>عنوان المنتج
+          <input id="title" name="title" required placeholder="مثال: أسلاك نحاسية معزولة 5 كجم" />
+        </label>
+
+        <label>الوصف
+          <textarea id="description" name="description" rows="4" placeholder="صف المنتج"></textarea>
+        </label>
+
+        <div class="row">
+          <label class="col">
+            السعر
+            <input id="price" name="price" placeholder="مثال: EGP 1200" />
+          </label>
+
+          <label class="col">
+            الكمية
+            <input id="quantity" name="quantity" placeholder="مثال: 5 كجم" />
+          </label>
+        </div>
+
+        <label>الفئة
+          <select id="category" name="category">
+            <option value="">اختر فئة أو اتركها لـالتحليل الذكي</option>
+            <option value="معادن">معادن</option>
+            <option value="بلاستيك">بلاستيك</option>
+            <option value="ورق">ورق</option>
+            <option value="ألمنيوم">ألمنيوم</option>
+          </select>
+        </label>
+
+
+
+        <div class="form-actions">
+          <button id="saveBtn" type="submit" class="btn btn-contact">نشر الإعلان</button>
+        </div>
+
+       
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> سوق الخردة</p>
+    </div>
+  </footer>
+
+  <script>
+    const form = document.getElementById("addProductForm");
+
+form.addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const newProduct = {
+    id: Date.now(),
+    title: document.getElementById("title").value.trim(),
+    desc: document.getElementById("desc").value.trim(),
+    price: document.getElementById("price").value.trim(),
+    qty: document.getElementById("qty").value.trim(),
+    category: document.getElementById("category").value,
+    phone: document.getElementById("phone").value.trim(),
+    img: document.getElementById("img").value.trim() || "https://via.placeholder.com/300x200?text="
+  };
+
+  let products = JSON.parse(localStorage.getItem("products")) || [];
+  products.push(newProduct);
+  localStorage.setItem("products", JSON.stringify(products));
+
+  alert("تم نشر المنتج بنجاح!");
+  window.location.href = "index.html"; // إعادة التوجيه لرؤية المنتج
+});
+
+    </script>
+</body>
+</html>

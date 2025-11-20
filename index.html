@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>Recycle Hub</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="container">
+    <h1>Recycle Hub</h1>
+
+    <form id="scrapForm">
+      <input type="text" id="title" placeholder="اسم الخردة" required>
+      <input type="text" id="price" placeholder="السعر" required>
+      <input type="text" id="contact" placeholder="وسيلة التواصل" required>
+      <textarea id="desc" placeholder="الوصف"></textarea>
+      <input type="file" id="imageInput" accept="image/*" required>
+      <button type="submit">إضافة</button>
+    </form>
+
+    <h2>المتجر</h2>
+    <div id="scrapList" class="grid"></div>
+  </div>
+
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/8.6.8/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.6.8/firebase-database.js"></script>
+
+  <script src="app.js"></script>
+</body>
+</html>
